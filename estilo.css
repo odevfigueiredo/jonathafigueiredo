@@ -665,3 +665,12 @@ h3 {
     align-items: center;
   }
 }
+
+/* Destaques profissionais e acessibilidade */
+.featured-project { border-color: var(--primary); }
+.project-status { color: var(--muted); font-size: .9rem; font-weight: 600; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
