@@ -1,101 +1,107 @@
-// Pegando os elementos que vou usar na página
-const menuToggle = document.querySelector(".menu-toggle");
-const navActions = document.querySelector(".nav-actions");
-const navLinks = document.querySelectorAll(".nav-actions a");
+"use strict";
 
-// Pegando os elementos do formulário de contato
+const toggle = document.querySelector(".menu-toggle");
+const menu = document.querySelector("#menu-principal");
+const navLinks = [...document.querySelectorAll(".nav-actions a")];
+const mobile = window.matchMedia("(max-width: 760px)");
+
+if (toggle && menu) {
+  const setMenu = (open) => {
+    menu.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+  };
+  toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+  navLinks.forEach(link => link.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && mobile.matches && toggle.getAttribute("aria-expanded") === "true") {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+  const syncMenu = () => { toggle.hidden = !mobile.matches; setMenu(false); };
+  syncMenu();
+  if (mobile.addEventListener) mobile.addEventListener("change", syncMenu);
+  else mobile.addListener(syncMenu);
+  document.documentElement.classList.add("js");
+}
+
+const filters = document.querySelector(".filters");
+const cards = [...document.querySelectorAll("#project-grid [data-category]")];
+const status = document.querySelector("#filter-status");
+if (filters && cards.length) {
+  const buttons = [...filters.querySelectorAll("button[data-filter]")];
+  buttons.forEach(button => button.addEventListener("click", () => {
+    const category = button.dataset.filter;
+    let count = 0;
+    cards.forEach(card => {
+      const show = category === "all" || card.dataset.category.split(" ").includes(category);
+      card.hidden = !show;
+      if (show) count++;
+    });
+    buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    if (status) status.textContent = count + (count === 1 ? " projeto exibido." : " projetos exibidos.");
+  }));
+  filters.hidden = false;
+}
+
 const form = document.querySelector("#form-contato");
 const feedback = document.querySelector("#feedback-form");
-
-// Código para abrir e fechar o menu no celular
-menuToggle.addEventListener("click", () => {
-  const isOpen = navActions.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-});
-
-// Fecha o menu sozinho quando clica em algum link
-navLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    navActions.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
+if (form && feedback) {
+  const fields = ["nome", "email", "mensagem"];
+  const setError = (name, message) => {
+    const input = form.elements.namedItem(name);
+    const error = document.querySelector("#erro-" + name);
+    if (error) error.textContent = message;
+    input.setAttribute("aria-invalid", String(Boolean(message)));
+  };
+  fields.forEach(name => form.elements.namedItem(name).addEventListener("input", () => setError(name, "")));
+  form.noValidate = true;
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    feedback.textContent = "";
+    const data = new FormData(form);
+    const values = Object.fromEntries(fields.map(name => [name, String(data.get(name) || "").trim()]));
+    const errors = {};
+    if (!values.nome) errors.nome = "Informe seu nome.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = "Informe um e-mail válido.";
+    if (!values.mensagem) errors.mensagem = "Escreva sua mensagem.";
+    fields.forEach(name => setError(name, errors[name] || ""));
+    if (Object.keys(errors).length) {
+      feedback.textContent = "Confira os campos destacados.";
+      form.elements.namedItem(fields.find(name => errors[name])).focus();
+      return;
+    }
+    const subject = encodeURIComponent("Contato pelo portfólio — " + values.nome.replace(/[\r\n]/g, " "));
+    const body = encodeURIComponent("Nome: " + values.nome + "\nE-mail: " + values.email + "\n\n" + values.mensagem);
+    feedback.textContent = "Confira a mensagem no aplicativo de e-mail antes de enviar. Nenhuma mensagem foi enviada pelo site.";
+    window.location.href = "mailto:jon.setup.comercial@gmail.com?subject=" + subject + "&body=" + body;
   });
-});
-
-// Validação simples do formulário de contato
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-// Função para mostrar mensagem de erro embaixo de cada campo
-function setError(field, message) {
-  const error = document.querySelector(`#erro-${field}`);
-  error.textContent = message;
+  form.hidden = false;
 }
 
-// Função para limpar todas as mensagens de erro
-function clearErrors() {
-  ["nome", "email", "mensagem"].forEach((field) => setError(field, ""));
-  feedback.textContent = "";
+const sections = [...document.querySelectorAll("main section[id]")];
+function updateNavigation() {
+  const offset = Math.min(160, window.innerHeight * .32);
+  let active = sections[0];
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top <= offset) active = section;
+  }
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) active = sections[sections.length - 1];
+  if (!active) return;
+  navLinks.forEach(link => {
+    const current = link.getAttribute("href") === "#" + active.id;
+    link.classList.toggle("active", current);
+    if (current) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
 }
-
-// Quando a gente tenta enviar o formulário
-form.addEventListener("submit", (event) => {
-  event.preventDefault(); // Não deixa a página recarregar
-  clearErrors();
-
-  const data = new FormData(form);
-  const nome = String(data.get("nome") || "").trim();
-  const email = String(data.get("email") || "").trim();
-  const mensagem = String(data.get("mensagem") || "").trim();
-  let valid = true;
-
-  // Verifica se preencheu o nome
-  if (!nome) {
-    setError("nome", "Por favor, digite seu nome.");
-    valid = false;
-  }
-
-  // Verifica se o e-mail está certo
-  if (!email) {
-    setError("email", "Por favor, digite seu e-mail.");
-    valid = false;
-  } else if (!emailRegex.test(email)) {
-    setError("email", "Por favor, digite um e-mail válido.");
-    valid = false;
-  }
-
-  // Verifica se escreveu a mensagem
-  if (!mensagem) {
-    setError("mensagem", "Por favor, escreva uma mensagem.");
-    valid = false;
-  }
-
-  // Se tiver algum erro, avisa na tela
-  if (!valid) {
-    feedback.style.color = "var(--accent)";
-    feedback.textContent = "Ajuste os erros marcados antes de enviar.";
-    return;
-  }
-
-  // O site é estático: prepara o e-mail, sem afirmar que foi enviado.
-  const subject = encodeURIComponent("Contato pelo portfólio — " + nome);
-  const body = encodeURIComponent("Nome: " + nome + "\nE-mail: " + email + "\n\n" + mensagem);
-  feedback.style.color = "var(--text)";
-  feedback.textContent = "Confira a mensagem no seu aplicativo de e-mail e envie por lá. Nenhuma mensagem foi enviada pelo site.";
-  window.location.href = "mailto:jon.setup.comercial@gmail.com?subject=" + subject + "&body=" + body;
-});
-
-// Deixa o link do menu vermelho quando a gente rola a página na seção certa
-const sections = document.querySelectorAll("main section[id]");
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        navLinks.forEach((link) => {
-          link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
-        });
-      }
-    });
-  },
-  { rootMargin: "-45% 0px -50% 0px" } // Margem para detectar o meio da tela
-);
-
-sections.forEach((section) => observer.observe(section));
+let pending = false;
+function scheduleNavigation() {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(() => { pending = false; updateNavigation(); });
+}
+window.addEventListener("scroll", scheduleNavigation, {passive:true});
+window.addEventListener("resize", scheduleNavigation);
+updateNavigation();
