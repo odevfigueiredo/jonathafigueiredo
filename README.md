@@ -58,6 +58,12 @@ cd jonathafigueiredo
 
 Não é necessário instalar dependências para visualizar o site. A foto de perfil do GitHub pode exigir conexão com a internet; o restante do layout usa fontes do sistema. Sem JavaScript, a navegação e os projetos permanecem acessíveis, e os links diretos de contato continuam disponíveis.
 
+## Testar o portfólio
+
+Com Node.js 22, rode `npm ci` e `npx playwright install chromium`. Inicie `python -m http.server 8000` na raiz do projeto. Em outro terminal, execute `npm run test:browser`.
+
+O CI testa quatro larguras de tela, navegação por teclado, filtros de projetos e validação do formulário. Depois da publicação, o GitHub Actions compara HTML, CSS e JavaScript por SHA-256 e repete os testes de navegação no endereço público.
+
 ## Contato
 
 - [LinkedIn](https://www.linkedin.com/in/jonathafigueiredo/)

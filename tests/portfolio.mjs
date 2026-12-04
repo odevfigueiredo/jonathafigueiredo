@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
+import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
 const browser = await chromium.launch({ headless: true });
-const base = "http://127.0.0.1:8000";
+const base = new URL(process.env.PORTFOLIO_URL || "http://127.0.0.1:8000/").href;
 try {
+  await mkdir("qa", { recursive: true });
   for (const width of [320, 390, 768, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 850 }, reducedMotion: "reduce" });
     const errors = [];
@@ -32,6 +34,7 @@ try {
     await page.close();
   }
   const offline = await browser.newContext({ javaScriptEnabled: false });
+  await offline.route("**/*", route => route.request().url().startsWith(base) ? route.continue() : route.abort());
   const page = await offline.newPage();
   await page.goto(base);
   assert.equal(await page.locator("#project-grid article:visible").count(), 7);

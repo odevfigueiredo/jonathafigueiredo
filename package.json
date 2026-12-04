@@ -1,0 +1,10 @@
+{
+  "name": "jonathafigueiredo-portfolio",
+  "private": true,
+  "scripts": {
+    "test:browser": "node tests/portfolio.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.59.1"
+  }
+}
