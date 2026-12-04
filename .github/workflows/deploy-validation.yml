@@ -1,0 +1,63 @@
+name: Validate published portfolio
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  live:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.sha }}
+          persist-credentials: false
+      - name: Compare live HTTPS files with the expected revision
+        run: |
+          python3 - <<'PY'
+          import hashlib, time, urllib.request
+          from pathlib import Path
+          from html.parser import HTMLParser
+          base = 'https://odevfigueiredo.github.io/jonathafigueiredo/'
+          class Check(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.links = set()
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if 'id' in a: self.ids.add(a['id'])
+                  if 'href' in a: self.links.add(a['href'])
+          for attempt in range(8):
+              try:
+                  for path, suffix, expected_type in [('index.html','','text/html'), ('estilo.css','estilo.css','text/css'), ('script.js','script.js','javascript')]:
+                      req = urllib.request.Request(base + suffix + '?verify=' + str(time.time_ns()), headers={'Cache-Control':'no-cache', 'User-Agent':'PortfolioDeployCheck/1.0'})
+                      with urllib.request.urlopen(req, timeout=20) as response:
+                          assert response.status == 200
+                          assert response.url.startswith(base)
+                          assert expected_type in response.headers.get('Content-Type','').lower(), path
+                          data = response.read()
+                      assert hashlib.sha256(data).digest() == hashlib.sha256(Path(path).read_bytes()).digest(), path + ': deployed bytes differ from expected revision'
+                      print(f'{path}: HTTPS 200; exact SHA-256 match')
+                      if path == 'index.html':
+                          html = data.decode('utf-8')
+                          parser = Check()
+                          parser.feed(html)
+                          assert {'sobre','portfolio','formacao','competencias','contato'} <= parser.ids
+                          assert base in parser.links
+                          assert 'Centavento' in html and 'SurvivalServer' in html
+                          assert 'github.com/odevfigueiredo/Centavento'.lower() not in html.lower()
+                  break
+              except Exception as exc:
+                  print(f'Attempt {attempt+1}: {exc}')
+                  if attempt == 7: raise
+                  time.sleep(10)
+          print('Published portfolio matches expected revision; no form submissions performed.')
+          PY
