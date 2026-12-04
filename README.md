@@ -1,23 +1,57 @@
-# Portfólio - Atividade Prática Web
+# Jonatha Figueiredo — Portfólio Profissional
 
-Portfólio acadêmico de Jonatha Figueiredo para a disciplina de Fundamentos da Programação Web.
+**Desenvolvimento de software, infraestrutura de TI e automação.**
 
-## Tecnologias
+Portfólio pessoal de Jonatha Figueiredo, estudante de Análise e Desenvolvimento de Sistemas pela UNINTER e técnico em Eletrotécnica pela FAETEC, no Rio de Janeiro, Brasil.
 
-- HTML5
-- CSS3
-- JavaScript puro
-- GitHub Pages
+[**Acessar portfólio**](https://odevfigueiredo.github.io/jonathafigueiredo/) · [LinkedIn](https://www.linkedin.com/in/jonathafigueiredo/) · [GitHub](https://github.com/odevfigueiredo)
 
-## Seções obrigatórias
+## Sobre
 
-- Sobre mim
-- Formação
-- Portfólio
-- Seção de contato com formulário (com validação em JavaScript) e cartões de links rápidos
+O site reúne minha trajetória, formação, competências em desenvolvimento e projetos independentes. Seu objetivo é apresentar experiências práticas em software e infraestrutura, com foco em soluções úteis, documentação e aprendizado contínuo.
 
-## Publicação
+## Projetos em destaque
 
-Repositório público: <https://github.com/odevfigueiredo/jonathafigueiredo>
+- **Centavento** — aplicativo multiplataforma de organização financeira pessoal, em desenvolvimento, com publicação planejada na Google Play. Ainda não disponível para download público.
+- **[SurvivalServer](https://github.com/odevfigueiredo/SurvivalServer)** — plataforma de armazenamento e biblioteca digital offline para redes locais.
+- **[FinTrack](https://github.com/odevfigueiredo/fintrack)** — aplicação de gestão financeira pessoal.
+- **[FitPlanner](https://github.com/odevfigueiredo/fitplanner)** — projeto de planejamento de treinos.
+- **[FinanceQuest](https://github.com/odevfigueiredo/financequest)** — educação financeira gamificada.
 
-Site publicado: <https://odevfigueiredo.github.io/jonathafigueiredo/>
+## Recursos do site
+
+- Interface responsiva com tema escuro.
+- Apresentação profissional, formação e competências.
+- Catálogo de projetos e links para documentação pública.
+- Navegação por seções, foco de teclado e suporte à preferência por movimento reduzido.
+- Contato por LinkedIn, GitHub e e-mail; o formulário prepara uma mensagem no aplicativo de e-mail do visitante, sem enviar dados pelo site.
+
+## Tecnologias e estrutura
+
+HTML5, CSS3 e JavaScript puro, com hospedagem pelo GitHub Pages.
+
+| Arquivo | Finalidade |
+| --- | --- |
+| `index.html` | Conteúdo e estrutura da página |
+| `estilo.css` | Identidade visual, layout e responsividade |
+| `script.js` | Navegação, interações e validação do formulário |
+
+## Executar localmente
+
+Clone o repositório e abra `index.html` no navegador:
+
+```bash
+git clone https://github.com/odevfigueiredo/jonathafigueiredo.git
+cd jonathafigueiredo
+```
+
+Não é necessário instalar dependências para visualizar o site. Fontes e imagens externas podem exigir conexão com a internet.
+
+## Contato
+
+- [LinkedIn](https://www.linkedin.com/in/jonathafigueiredo/)
+- [GitHub](https://github.com/odevfigueiredo)
+
+---
+
+Portfólio mantido por Jonatha Figueiredo.
