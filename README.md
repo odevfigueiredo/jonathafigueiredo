@@ -6,6 +6,8 @@ Portfólio pessoal de Jonatha Figueiredo, estudante de Análise e Desenvolviment
 
 [**Acessar portfólio**](https://odevfigueiredo.github.io/jonathafigueiredo/) · [LinkedIn](https://www.linkedin.com/in/jonathafigueiredo/) · [GitHub](https://github.com/odevfigueiredo)
 
+[![Portfolio browser checks](https://github.com/odevfigueiredo/jonathafigueiredo/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/odevfigueiredo/jonathafigueiredo/actions/workflows/quality.yml) [![Validate published portfolio](https://github.com/odevfigueiredo/jonathafigueiredo/actions/workflows/deploy-validation.yml/badge.svg?branch=main)](https://github.com/odevfigueiredo/jonathafigueiredo/actions/workflows/deploy-validation.yml)
+
 ## Sobre
 
 O site reúne minha trajetória, formação, competências em desenvolvimento e projetos independentes. Seu objetivo é apresentar experiências práticas em software e infraestrutura, com foco em soluções úteis, documentação e aprendizado contínuo.
