@@ -75,10 +75,12 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  // Simula o envio com sucesso
-  form.reset();
-  feedback.style.color = "var(--primary)";
-  feedback.textContent = "Sua mensagem foi enviada com sucesso!";
+  // O site é estático: prepara o e-mail, sem afirmar que foi enviado.
+  const subject = encodeURIComponent("Contato pelo portfólio — " + nome);
+  const body = encodeURIComponent("Nome: " + nome + "\nE-mail: " + email + "\n\n" + mensagem);
+  feedback.style.color = "var(--text)";
+  feedback.textContent = "Confira a mensagem no seu aplicativo de e-mail e envie por lá. Nenhuma mensagem foi enviada pelo site.";
+  window.location.href = "mailto:jon.setup.comercial@gmail.com?subject=" + subject + "&body=" + body;
 });
 
 // Deixa o link do menu vermelho quando a gente rola a página na seção certa
