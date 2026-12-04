@@ -18,9 +18,18 @@ O site reúne minha trajetória, formação, competências em desenvolvimento e 
 - **[FitPlanner](https://github.com/odevfigueiredo/fitplanner)** — projeto de planejamento de treinos.
 - **[FinanceQuest](https://github.com/odevfigueiredo/financequest)** — educação financeira gamificada.
 
+### Outros projetos selecionados
+
+- [BackupGuardian](https://github.com/odevfigueiredo/BackupGuardian) — backup e recuperação de arquivos.
+- [WikiAI Offline](https://github.com/odevfigueiredo/WikiAIOffline) — acervos offline e IA local.
+- [Arca Offline](https://github.com/odevfigueiredo/ArcaOffline) — organização de documentos e informações essenciais.
+- [SignalSOS](https://github.com/odevfigueiredo/SignalSOS) — projeto Android de sinalização de emergência.
+
 ## Recursos do site
 
-- Interface responsiva com tema escuro.
+- Interface responsiva com identidade visual escura e vermelha, sem dependências JavaScript externas.
+- Dois projetos principais destacados e catálogo filtrável por área.
+- Metadados para mecanismos de busca e compartilhamento.
 - Apresentação profissional, formação e competências.
 - Catálogo de projetos e links para documentação pública.
 - Navegação por seções, foco de teclado e suporte à preferência por movimento reduzido.
@@ -45,7 +54,7 @@ git clone https://github.com/odevfigueiredo/jonathafigueiredo.git
 cd jonathafigueiredo
 ```
 
-Não é necessário instalar dependências para visualizar o site. Fontes e imagens externas podem exigir conexão com a internet.
+Não é necessário instalar dependências para visualizar o site. A foto de perfil do GitHub pode exigir conexão com a internet; o restante do layout usa fontes do sistema. Sem JavaScript, a navegação e os projetos permanecem acessíveis, e os links diretos de contato continuam disponíveis.
 
 ## Contato
 
